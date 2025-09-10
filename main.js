@@ -14,6 +14,11 @@ let currentAttempt = 1;
 let message = document.querySelector(".message");
 let hints = 2;
 
+// accessibility
+function announceResult(message) {
+    document.getElementById("announcement").textContent = message;
+}
+
 // Manage Words
 
 let word = "";
@@ -79,6 +84,7 @@ function genInputs() {
         // Create Input Field Per Try
         for (let j = 1; j <= numberOfLetters; j++) {
             const input = document.createElement("input");
+            input.setAttribute("aria-label", `Letter ${j} of guess`);
             input.type = "text";
             input.id = `guess-${i}-letter-${j}`;
             input.setAttribute("maxlength", "1");
@@ -102,7 +108,7 @@ function genInputs() {
             const nextInput = inputs[index + 1];
             if (nextInput) nextInput.focus();
         });
-        // Arrows Manage And Backspace
+        // Arrows Manage, Backspace And Enter
         input.addEventListener("keydown", (event) => {
             const currentIndex = Array.from(inputs).indexOf(event.target);
             if (event.key === "ArrowRight") {
@@ -116,6 +122,8 @@ function genInputs() {
                 event.target.value = "";
                 const previousInput = inputs[currentIndex - 1];
                 if (previousInput) previousInput.focus();
+            } else if (event.key === "Enter") {
+                checkButton.click();
             }
         });
     });
@@ -152,6 +160,8 @@ function handleGuess() {
         if (hints === 2) {
             message.innerHTML += `<p>You Didn't Use Any Hint!</p>`;
         }
+        // Accesibility
+        announceResult(message.innerHTML);
         // Add Disable Class To Divs
         endGame();
     } else {
@@ -174,6 +184,7 @@ function handleGuess() {
             document.querySelector(`.try-${currentAttempt} input`).focus();
         } else {
             message.innerHTML = `You Failed. The Word Is <span>${word}</span> good Luck Next Time.`;
+            announceResult(message.innerHTML);
             endGame();
         }
     }

@@ -10,11 +10,12 @@
         <meta name="theme-color" content="#317EFB" />
         <!-- 7. Language declaration (Accessibility & SEO) -->
         <meta http-equiv="content-language" content="en" />
+        <meta name="author" content="Mohanad Ayoub" />
         <title></title>
         <link rel="stylesheet" href="main.css" />
     </head>
     <body>
-        <h1></h1>
+        <h1>Guess The Word</h1>
         <main class="guess-game">
             <section class="game-area">
                 <div class="inputs"></div>
@@ -22,7 +23,9 @@
                     <button class="check">Check Word</button>
                     <button class="hint"><span></span> Hints</button>
                 </div>
-                <div class="message"></div>
+                <div class="message" aria-live="polite"></div>
+                <!-- Hidden live region for accessibility -->
+                <div id="announcement" aria-live="polite" class="sr-only"></div>
             </section>
             <div class="key-colors">
                 <h2>Key Colors</h2>
